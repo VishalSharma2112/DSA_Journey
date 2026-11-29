@@ -15,15 +15,10 @@ class Solution:
             mid = (high+low)//2
             if arr[mid] > arr[mid-1] and arr[mid] > arr[mid+1]:
                 return mid
-            if arr[mid] >= arr[low]:
-                if arr[mid-1] < arr[mid]:
-                    low = mid+1
-                else:
-                    high = mid-1
+            # if arr[mid] >= arr[low]:
+            if arr[mid-1] < arr[mid] or arr[mid] <= arr[mid+1]:
+                low = mid+1
             else:
-                if arr[mid] > arr[mid+1]:
-                    high = mid-1
-                else:
-                    low = mid+1
+                high = mid-1
 
         return high
