@@ -1,7 +1,5 @@
 class Solution:
     def minEatingSpeed(self, piles: list[int], h: int) -> int:
-        if len(piles)==1 and h>piles[0]:
-            return 1
         low = 1
         high = max(piles)
         ans = float('inf')
@@ -10,8 +8,6 @@ class Solution:
             cnt = 0
             print(low, high, mid)
             for i in range(len(piles)):
-                if mid == 0:
-                    break
                 time = piles[i]//mid
                 if piles[i]%mid != 0:
                     time += 1
